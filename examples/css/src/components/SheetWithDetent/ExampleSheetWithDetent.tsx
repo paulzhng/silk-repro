@@ -1,6 +1,6 @@
 "use client";
-import { useState } from "react";
-import { VisuallyHidden } from "@silk-hq/components";
+import { useEffect, useState } from "react";
+import { VisuallyHidden, type SheetViewProps } from "@silk-hq/components";
 import { SheetWithDetent } from "./SheetWithDetent";
 import "./ExampleSheetWithDetent.css";
 
@@ -93,18 +93,28 @@ const contacts = [
 const ExampleSheetWithDetent = () => {
   const [activeDetent, setActiveDetent] = useState(0);
 
+  useEffect(() => {
+    setInterval(() => {
+      setActiveDetent((activeDetent) => {
+        console.log("new active detent", activeDetent);
+        return (activeDetent + 1) % 3;
+      });
+    }, 1000);
+  }, []);
+
+  const handleOnTravel : SheetViewProps["onTravel"] = (event) => {
+    console.log("onTravel", event.progressAtDetents, window.innerWidth, window.innerHeight);
+  };
+
   const [searchText, setSearchText] = useState("");
   const filteredContacts = contacts.filter((contact) =>
     `${contact.username} ${contact.company}`.toLowerCase().includes(searchText.toLowerCase())
   );
 
   return (
-    <SheetWithDetent.Root activeDetent={activeDetent} onActiveDetentChange={setActiveDetent}>
-      <SheetWithDetent.Trigger className="ExampleSheetWithDetent-presentTrigger">
-        Sheet with Detent
-      </SheetWithDetent.Trigger>
+    <SheetWithDetent.Root presented={true} onPresentedChange={() => {}} activeDetent={activeDetent} onActiveDetentChange={setActiveDetent}>
       <SheetWithDetent.Portal>
-        <SheetWithDetent.View>
+        <SheetWithDetent.View onTravel={handleOnTravel}>
           <SheetWithDetent.Backdrop />
           <SheetWithDetent.Content className="ExampleSheetWithDetent-content">
             <div className="ExampleSheetWithDetent-header">

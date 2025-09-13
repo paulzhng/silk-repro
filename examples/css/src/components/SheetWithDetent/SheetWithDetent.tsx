@@ -104,7 +104,7 @@ const SheetWithDetentView = React.forwardRef<
     return (
       <Sheet.View
         className={`SheetWithDetent-view ${className ?? ""}`.trim()}
-        detents={!reachedLastDetent ? "66vh" : undefined}
+        detents={!reachedLastDetent ? ["55dvh"] : undefined}
         swipeOvershoot={false}
         nativeEdgeSwipePrevention={true}
         onTravelStatusChange={(travelStatus) => {

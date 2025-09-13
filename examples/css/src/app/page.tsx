@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 import "./page.css";
 import { ExampleBottomSheet } from "@/components/BottomSheet/ExampleBottomSheet";
@@ -16,20 +16,29 @@ import { ExampleSidebar } from "@/components/Sidebar/ExampleSidebar";
 import { ExampleCard } from "@/components/Card/ExampleCard";
 
 export default function Home() {
+  const [size, setSize] = useState<{
+    width: number,
+    height: number,
+  }>({
+    width: 0,
+    height: 0,
+  });
+  useEffect(() => {
+    setInterval(() => {
+      console.log("setting size");
+    setSize((size) => (size.width === 0 ? {
+        width: 500,
+        height: 500,
+      } : {
+        width: 0,
+        height: 0,
+      }));
+    }, 2000);
+  }, []);
+
   return (
     <main className="Home-main">
-      <ExampleBottomSheet />
-      <ExampleTopSheet />
-      <ExampleDetachedSheet />
-      <ExampleCard />
-      <ExampleSidebar />
-      <ExampleToast />
-      <ExampleSheetWithStacking />
-      <ExampleSheetWithDetent />
-      <ExampleSheetWithKeyboard />
-      <ExampleLongSheet />
-      <ExamplePage />
-      <ExamplePageFromBottom />
+      <iframe src="/repro" width={size.width} height={size.height} />
 
       <div className="Home-topBar">
         <div className="Home-topBarContent">Silk</div>
